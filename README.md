@@ -195,5 +195,13 @@ cleanup:
 ```
 
 When running the leaking program to leak the byte `0xAB`, you'll get a graph for the measurement:
+![Leaking bits over CPU](cpu_leak.png)
 
+Each second I heuristically check if there's a "CPU grind" (can come up with different metrics here) - we leak `11010101`.  
+Since we leak from the LSB - we need to reverse it and convert to a byte: `10101011` = `0xAB`.  
+Of course, we have two problems:
+1. This is quite slow. We can probably compress more data, work on better resolutions than 1 second etc. but it requires more work.
+2. Clock synchronization between the measuring part and the leaker. This can be done via "start of leak" signal, similarly to what signaling protocols do.
+
+Since I am lazy, I tried thinking of the ultimate way of leaking data out - and then I realized I do not need to resort to any of those things!
 
