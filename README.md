@@ -50,7 +50,7 @@ Boolean GetMetadataForFile(void *thisInterface, CFMutableDictionaryRef attribute
 The findings were presented [in a blogpost](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability/) as well as in the [ObjectiveByTheSea conference](https://www.youtube.com/watch?v=xLKaxQJcmc4). In that time I also hinted the fix wasn't good enough.
 
 ## The fix and the bypass
-Apple has assigned the bug [CBE-2025-31199](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-31199) and fixed it.  
+Apple has assigned the bug [CVE-2025-31199](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-31199) and fixed it.  
 Apparently, their fix was simple - prohibiting using the `NSLog` by Spotlight plugins.  
 As I noted in the conference talk (and in my correspondence with Apple) - this is not enough, and there are plenty of other ways to leak data out.  
 One funny way (which I reported as "Sploitlight2" and got assigned [CVE-2025-43409](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-43409)) is *still leaking data using the logs*.  
