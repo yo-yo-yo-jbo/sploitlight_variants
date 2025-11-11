@@ -233,7 +233,7 @@ Boolean GetMetadataForFile(void *thisInterface,
         }
 
 
-        // Set the author field (as array of strings)
+        // Set the comment field
         NSString* prop = [@"Sploitlight3:" stringByAppendingString:base64String];
         [attributes setObject:prop forKey:(NSString *)kMDItemComment];prop;
         return true;
