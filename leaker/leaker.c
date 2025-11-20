@@ -8,8 +8,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include <libproc.h>
-#include <stdio.h>          // JBO: TODO
-#include <inttypes.h>       // JBO: TODO
+#include <stdio.h>
+#include <inttypes.h>
 
 /****************************************************************************************
 *                                                                                       *
@@ -17,7 +17,7 @@
 *  Purpose:    The delta for which the bit is considered high.                          *
 *                                                                                       *
 ****************************************************************************************/
-#define CPU_DELTA_HI (4000000ULL)
+#define CPU_DELTA_HI (3000000ULL)
 
 /****************************************************************************************
 *                                                                                       *
@@ -312,7 +312,7 @@ measure_next_bit(
             {
                 break;
             }
-            printf("Inconclusive: %" PRIu64 "\n", curr_avg);
+            printf("Inconclusive average: %" PRIu64 "\n", curr_avg);
         }
 
         // Advance the index
@@ -362,13 +362,13 @@ measure_next_byte(
         {
             goto cleanup;
         }
+        printf("Currrent bit: %d\n", new_bit);
 
-        printf("CurrBit: %d\n", new_bit);
         // Update byte
         curr_byte <<= 1;
         curr_byte |= new_bit;
     }
-    printf("CurrByte: %02x\n", curr_byte);
+    printf("CurrByte: 0x%02x\n", curr_byte);
 
     // Success
     *byte = curr_byte;
@@ -408,8 +408,6 @@ sync_clocks(
             goto cleanup;
         }
     }
-
-    printf("YAYAYYYYYY!\n");
 
     // Optionally invoke the synchronization handler
     if ((NULL != sync_handler) && (!sync_handler()))
